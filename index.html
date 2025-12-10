@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Exclusive Tattoo Maker — Pavan Wahulkar</title>
+<meta name="description" content="Exclusive Tattoo Maker - Premium tattoo studio in Sambhajinagar (Aurangabad). Book appointments, view portfolio, price estimator." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✒️</text></svg>">
+<style>
+  /* ====== BASE THEME: Black + Gold (Premium) ====== */
+  :root{
+    --bg:#070707; --card:#0f0f10; --muted:#bdbdbd;
+    --gold:#caa24a; --accent:#e6c97a; --glass: rgba(255,255,255,0.03);
+    --max-width:1100px; --radius:14px;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#030303 0%, #070707 60%); color:#fff;}
+  a{color:var(--accent); text-decoration:none;}
+  .wrap{max-width:var(--max-width); margin:40px auto; padding:24px;}
+  header{display:flex;gap:20px;align-items:center;justify-content:space-between;}
+  .brand{display:flex;gap:14px;align-items:center}
+  .logo{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 20%, #fff3cf 0%, var(--gold) 40%, #6b511b 100%);display:flex;align-items:center;justify-content:center;color:#111;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+  .nav{display:flex;gap:12px;align-items:center}
+  .btn{background:var(--gold);color:#070707;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;border:none}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px}
+  /* HERO */
+  .hero{display:grid;grid-template-columns: 1fr 420px;gap:30px;align-items:center;margin-top:28px}
+  .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:34px;border-radius:18px;box-shadow:0 8px 40px rgba(0,0,0,0.7);backdrop-filter: blur(6px);}
+  .hero h2{margin:0 0 8px 0; font-size:28px}
+  .hero p{color:var(--muted);margin:0 0 18px 0}
+  .kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .kpi{padding:10px 14px;border-radius:12px;background:var(--glass);min-width:120px;text-align:center}
+  .kpi strong{display:block;font-size:18px;color:var(--gold)}
+  /* RIGHT PANEL: Featured images */
+  .panel{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0b0b0b,#141414);padding:12px}
+  .panel img{width:100%;display:block;border-radius:8px;}
+  /* Services */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;}
+  .card h3{margin:0 0 6px 0;color:var(--accent)}
+  /* Portfolio */
+  .portfolio{margin-top:28px}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .portfolio-grid img{width:100%;height:230px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+  /* Estimator & Booking */
+  .right-column{display:flex;flex-direction:column;gap:18px}
+  .estimator{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(202,162,74,0.06), rgba(255,255,255,0.02))}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;box-sizing:border-box}
+  .small{display:flex;gap:10px}
+  .small > *{flex:1}
+  .price{font-size:22px;font-weight:700;color:var(--gold);margin-top:8px}
+  /* Footer */
+  footer{margin-top:40px;color:var(--muted);text-align:center;padding:30px 0}
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;padding:30px;z-index:1200}
+  .lightbox img{max-width:95%;max-height:90%;border-radius:8px}
+  /* Responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+    .panel{order:3}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .portfolio-grid{grid-template-columns:1fr}
+    header{flex-direction:column;align-items:flex-start;gap:16px}
+  }
+
+  /* Admin small overlay for local bookings */
+  .admin-floating{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,#121212,#0b0b0b);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);z-index:999}
+  .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">ET</div>
+      <div>
+        <h1>Exclusive Tattoo Maker</h1>
+        <div style="color:var(--muted);font-size:13px">Pavan Wahulkar • Sambhajinagar (Aurangabad)</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="ghost" onclick="scrollInto('#portfolio')">Portfolio</button>
+      <button class="ghost" onclick="scrollInto('#services')">Services</button>
+      <button class="btn" onclick="scrollInto('#book')">Book Appointment</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-card">
+      <h2>Exclusive Tattoo Maker — Premium Tattoo Studio</h2>
+      <p>Custom tattoos • Portraits • Realism • Cover-ups • Certified tattoo classes. International-standard hygiene & disposable needles.</p>
+      <div class="kpis">
+        <div class="kpi"><strong>6000+</strong><span style="display:block;color:var(--muted)">Tattoos Done</span></div>
+        <div class="kpi"><strong>9+</strong><span style="display:block;color:var(--muted)">Years Experience</span></div>
+        <div class="kpi"><strong>100%</strong><span style="display:block;color:var(--muted)">Hygiene Guarantee</span></div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:10px">
+        <button class="btn" onclick="scrollInto('#book')">Book Now</button>
+        <a class="ghost" href="https://wa.me/9665510626?text=Hi%20Pavan,%20I%20want%20to%20know%20more%20about%20tattoos" target="_blank">WhatsApp</a>
+      </div>
+
+      <div style="margin-top:20px;display:flex;gap:10px;align-items:center">
+        <div style="flex:1">
+          <div style="font-size:13px;color:var(--muted)">Studio Hours</div>
+          <div style="font-weight:700">10:00 AM — 8:00 PM (Mon-Sat)</div>
+        </div>
+        <div style="width:160px;text-align:right">
+          <div style="color:var(--muted);font-size:13px">Contact</div>
+          <div style="font-weight:700">+91 96655 10626</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right-column" style="width:420px">
+      <div class="panel">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ad1b1b102a9e86b12a8b0c59b7a1a8e3" alt="tattoo featured">
+      </div>
+
+      <div class="estimator card">
+        <h3>Instant Price Estimator</h3>
+        <div style="font-size:13px;color:var(--muted)">Choose size, style and complexity to get an estimated starting price</div>
+
+        <div style="margin-top:12px">
+          <label>Style</label>
+          <select id="est-style">
+            <option value="realism">Realism / Portrait</option>
+            <option value="blackgrey">Black & Grey</option>
+            <option value="color">Color Tattoo</option>
+            <option value="minimal">Minimal / Fine Line</option>
+            <option value="cover">Cover-up</option>
+          </select>
+        </div>
+
+        <div style="margin-top:10px" class="small">
+          <div>
+            <label>Size</label>
+            <select id="est-size">
+              <option value="small">Small (2-4 inch)</option>
+              <option value="medium">Medium (4-8 inch)</option>
+              <option value="large">Large (8-16 inch)</option>
+              <option value="sleeve">Full Sleeve</option>
+            </select>
+          </div>
+          <div>
+            <label>Complexity</label>
+            <select id="est-comp">
+              <option value="low">Low</option>
+              <option value="mid">Medium</option>
+              <option value="high">High (detailed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="price" id="est-price">Estimate: ₹ —</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" onclick="useEstimate()">Book With Estimate</button>
+          <button class="ghost" onclick="copyEstimate()">Copy Estimate</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="margin-top:30px">
+    <h2 style="margin:0 0 10px 0">Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Portrait & Realism</h3>
+        <div style="color:var(--muted);font-size:14px">High-detail portrait tattoos — faces, pets, and memory pieces.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--gold)">Starting ₹2500</div>
+      </div>
+      <div class="card">
+        <h3>Color Tattoos</h3>
+        <div style="color:var(--muted);font-size:14px">Vibrant colors with long-lasting inks.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--gold)">Starting ₹1500</div>
+      </div>
+      <div class="card">
+        <h3>Black & Grey</h3>
+        <div style="color:var(--muted);font-size:14px">Shading and gradients for realistic depth.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--gold)">Starting ₹1000</div>
+      </div>
+      <div class="card">
+        <h3>Cover-ups</h3>
+        <div style="color:var(--muted);font-size:14px">Old tattoo redo with full design planning.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--gold)">Price on consultation</div>
+      </div>
+      <div class="card">
+        <h3>Minimal & Fine Line</h3>
+        <div style="color:var(--muted);font-size:14px">Delicate linework and small designs.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--gold)">Starting ₹500</div>
+      </div>
+      <div class="card">
+        <h3>Tattoo Classes</h3>
+        <div style="color:var(--muted);font-size:14px">Beginner to advanced with certificate.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--gold)">Starting ₹8000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="portfolio">
+    <h2 style="margin-top:28px">Portfolio</h2>
+    <div style="color:var(--muted);margin-top:6px">Click any image to view larger</div>
+    <div class="portfolio-grid" style="margin-top:12px">
+      <!-- Replace the src images with your client images -->
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="tat1" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1520975912534-3d0c3f0f0b3f?q=80&w=1200&auto=format&fit=crop" alt="tat2" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1534367618499-91b6fe5e8b7b?q=80&w=1200&auto=format&fit=crop" alt="tat3" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="tat4" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1533236891978-6d6b44d0c090?q=80&w=1200&auto=format&fit=crop" alt="tat5" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="tat6" onclick="openLightbox(this.src)">
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" style="margin-top:30px;display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start">
+    <div>
+      <h2>Book Appointment</h2>
+      <p style="color:var(--muted)">Fill the details below — we'll send a confirmation to your WhatsApp. For urgent booking, use the WhatsApp button.</p>
+
+      <div class="card" style="margin-top:10px">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <label>Full Name</label>
+          <input id="b-name" required placeholder="Your name" />
+
+          <label style="margin-top:8px">Phone (WhatsApp)</label>
+          <input id="b-phone" required placeholder="+91 9XXXXXXXXX" />
+
+          <label style="margin-top:8px">Tattoo Type</label>
+          <select id="b-type" required>
+            <option value="Portrait">Portrait / Realism</option>
+            <option value="BlackGrey">Black & Grey</option>
+            <option value="Color">Color Tattoo</option>
+            <option value="Minimal">Minimal</option>
+            <option value="CoverUp">Cover-up</option>
+          </select>
+
+          <div style="margin-top:8px" class="small">
+            <div>
+              <label>Size</label>
+              <select id="b-size">
+                <option value="Small">Small</option>
+                <option value="Medium">Medium</option>
+                <option value="Large">Large</option>
+                <option value="Sleeve">Full Sleeve</option>
+              </select>
+            </div>
+            <div>
+              <label>Preferred Date</label>
+              <input id="b-date" type="date" />
+            </div>
+          </div>
+
+          <label style="margin-top:8px">Upload Reference (optional)</label>
+          <input id="b-file" type="file" accept="image/*" />
+
+          <label style="margin-top:8px">Notes / Placement</label>
+          <textarea id="b-notes" rows="3" placeholder="e.g., left forearm, portrait of my father..."></textarea>
+
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" type="submit">Confirm & WhatsApp</button>
+            <button class="ghost" type="button" onclick="saveDraft()">Save Draft</button>
+          </div>
+        </form>
+      </div>
+
+      <div style="margin-top:20px" class="card">
+        <h3>Hygiene & Safety</h3>
+        <ul style="color:var(--muted);line-height:1.6">
+          <li>100% disposable needles & single-use grips</li>
+          <li>Hospital-grade sterilization of surfaces</li>
+          <li>Imported vegan inks with safety compliance</li>
+          <li>Aftercare guide provided post-session</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h3>Why Book With Us?</h3>
+        <div style="color:var(--muted);margin-top:8px">Certified artist • Pain-minimizing technique • Clean studio • Realistic portrait specialist</div>
+        <div style="margin-top:12px">
+          <strong style="color:var(--gold)">Advance Payment:</strong> ₹199 token to confirm (optional). We support UPI / Paytm / Google Pay integration on request.
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3>Contact</h3>
+        <div style="color:var(--muted);margin-top:8px">Exclusive Tattoo Maker</div>
+        <div style="font-weight:700;margin-top:4px">Sambhajinagar (Aurangabad)</div>
+        <div style="margin-top:8px"><a href="tel:+919665510626">Call: +91 96655 10626</a></div>
+        <div style="margin-top:6px"><a href="https://wa.me/9665510626?text=Hello%20Pavan,%20I%20want%20to%20book%20a%20tattoo" target="_blank">Chat on WhatsApp</a></div>
+      </div>
+    </aside>
+  </section>
+
+  <footer>
+    <div>© <span id="year"></span> Exclusive Tattoo Maker • All rights reserved • Designed for premium conversions</div>
+  </footer>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt=""></div>
+
+<!-- Admin floating button: opens local bookings list (localStorage) -->
+<div class="admin-floating" id="adminFloat" title="Open local bookings">
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="tag">Admin</div>
+    <button class="ghost" onclick="openLocalBookings()">Bookings</button>
+  </div>
+</div>
+
+<script>
+  // ====== Utilities ======
+  function $(id){return document.getElementById(id)}
+  function scrollInto(sel){ document.querySelector(sel).scrollIntoView({behavior:'smooth'}) }
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear()
+
+  // ====== Lightbox ======
+  function openLightbox(src){
+    $('lightboxImg').src = src
+    $('lightbox').style.display = 'flex'
+  }
+  function closeLightbox(){ $('lightbox').style.display = 'none' }
+
+  // ====== Estimator Logic ======
+  const base = {
+    realism: {small:2500, medium:4000, large:8000, sleeve:18000},
+    blackgrey:{small:1000, medium:2000, large:4000, sleeve:9000},
+    color:{small:1500, medium:3000, large:7000, sleeve:15000},
+    minimal:{small:500, medium:1200, large:2500, sleeve:6000},
+    cover:{small:2000, medium:5000, large:9000, sleeve:25000}
+  }
+  function calcEstimate(){
+    const style = $('est-style').value
+    const size = $('est-size').value
+    const comp = $('est-comp').value
+    let price = base[style][size] || 1500
+    if(comp === 'mid') price = Math.ceil(price * 1.25)
+    if(comp === 'high') price = Math.ceil(price * 1.6)
+    $('est-price').textContent = 'Estimate: ₹ ' + price.toLocaleString()
+    return price
+  }
+  $('est-style').addEventListener('change', calcEstimate)
+  $('est-size').addEventListener('change', calcEstimate)
+  $('est-comp').addEventListener('change', calcEstimate)
+  calcEstimate()
+
+  function useEstimate(){
+    const price = calcEstimate()
+    // prefill booking form notes
+    $('b-notes').value = `Estimate requested: ₹ ${price}. Please confirm available slots.`
+    scrollInto('#book')
+  }
+  function copyEstimate(){
+    const text = $('est-price').textContent
+    navigator.clipboard?.writeText(text).then(()=> alert('Estimate copied: ' + text)).catch(()=> alert(text))
+  }
+
+  // ====== Booking & WhatsApp send ======
+  function readFileAsDataURL(file){
+    return new Promise((res,rej)=>{
+      const fr = new FileReader()
+      fr.onload = ()=>res(fr.result)
+      fr.onerror = ()=>rej('err')
+      fr.readAsDataURL(file)
+    })
+  }
+
+  async function submitBooking(e){
+    e.preventDefault()
+    const name = $('b-name').value.trim()
+    const phoneRaw = $('b-phone').value.replace(/\s+/g,'')
+    const phone = phoneRaw.replace('+','') // we will assume local +91 or full form
+    const type = $('b-type').value
+    const size = $('b-size').value
+    const date = $('b-date').value || 'Flexible'
+    const notes = $('b-notes').value.trim() || ''
+    const fileInput = $('b-file')
+    let fileData = ''
+    if(fileInput.files && fileInput.files[0]){
+      // convert to dataURL (for local storage only)
+      try { fileData = await readFileAsDataURL(fileInput.files[0]) } catch(e){}
+    }
+    // save booking to localStorage (simple local admin)
+    const bookings = JSON.parse(localStorage.getItem('et_bookings_v1')||'[]')
+    const id = 'BK' + Date.now()
+    bookings.unshift({id,name,phone,type,size,date,notes,fileData,created:new Date().toISOString()})
+    localStorage.setItem('et_bookings_v1', JSON.stringify(bookings))
+
+    // Build WhatsApp message (encode)
+    const studioNumber = '9665510626' // client number - replace if needed
+    const lines = [
+      `📩 New Booking Request:`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Type: ${type}`,
+      `Size: ${size}`,
+      `Date: ${date}`,
+      `Notes: ${notes}`,
+      `Booking ID: ${id}`
+    ]
+    const waText = encodeURIComponent(lines.join('\n'))
+    // Open WhatsApp
+    const waUrl = `https://wa.me/${studioNumber}?text=${waText}`
+    window.open(waUrl,'_blank')
+
+    alert('Booking saved locally and WhatsApp will open to confirm with the studio. Booking ID: ' + id)
+    document.getElementById('bookingForm').reset()
+  }
+
+  function saveDraft(){
+    const name = $('b-name').value.trim() || 'Draft'
+    const phone = $('b-phone').value.replace(/\s+/g,'') || ''
+    const type = $('b-type').value
+    const size = $('b-size').value
+    const date = $('b-date').value || 'Flexible'
+    const notes = $('b-notes').value.trim() || ''
+    const bookings = JSON.parse(localStorage.getItem('et_bookings_v1')||'[]')
+    bookings.unshift({id:'DF' + Date.now(),name,phone,type,size,date,notes,fileData:'',created:new Date().toISOString(),draft:true})
+    localStorage.setItem('et_bookings_v1', JSON.stringify(bookings))
+    alert('Draft saved locally. Use admin -> Bookings to view.')
+    document.getElementById('bookingForm').reset()
+  }
+
+  // ====== Admin local bookings viewer ======
+  function openLocalBookings(){
+    const items = JSON.parse(localStorage.getItem('et_bookings_v1')||'[]')
+    if(!items.length){ alert('No local bookings found.') ; return }
+    const win = window.open('', '_blank', 'width=900,height=700')
+    const html = ['<html><head><title>Local Bookings</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,Helvetica,sans-serif;background:#040404;color:#fff;padding:18px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid rgba(255,255,255,0.06);vertical-align:top}th{color:#caa24a;text-align:left} img{max-width:120px;border-radius:6px}</style></head><body>']
+    html.push('<h2>Local Bookings (stored in browser)</h2>')
+    html.push('<table><thead><tr><th>ID</th><th>When</th><th>Name</th><th>Phone</th><th>Type / Size</th><th>Date</th><th>Notes</th><th>Ref</th></tr></thead><tbody>')
+    items.forEach(it=>{
+      html.push(`<tr><td>${it.id}</td><td>${(new Date(it.created)).toLocaleString()}</td><td>${escapeHtml(it.name)}</td><td>${escapeHtml(it.phone)}</td><td>${escapeHtml(it.type)} / ${escapeHtml(it.size)}</td><td>${escapeHtml(it.date)}</td><td>${escapeHtml(it.notes||'')}</td><td>${it.fileData?'<img src="'+it.fileData+'">':'—'}</td></tr>`)
+    })
+    html.push('</tbody></table>')
+    html.push('<p><button onclick="localStorage.removeItem(\\'et_bookings_v1\\');location.reload()">Clear Local Bookings</button></p>')
+    html.push('</body></html>')
+    win.document.write(html.join(''))
+    win.document.close()
+  }
+  function escapeHtml(s){ return String(s||'').replace(/[&<>"]/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[m]) }
+
+  // Small UX: open whatsapp if user clicks main WhatsApp link
+  // (Already done via anchor links)
+
+  // Initial small safety: warn about local storage limit if user stores many images
+  window.addEventListener('beforeunload', ()=>{/* noop */})
+</script>
+</body>
+</html>
